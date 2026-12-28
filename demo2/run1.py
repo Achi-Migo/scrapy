@@ -1,6 +1,7 @@
 from scrapy.crawler import CrawlerProcess
 from scrapy.utils.project import get_project_settings
-from scrapy.conf import settings
+
+settings = get_project_settings()
 import requests
 from demo1.spiders import utils
 

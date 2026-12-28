@@ -1,6 +1,8 @@
 import os
 from demo1.spiders import utils
-from scrapy.conf import settings
+from scrapy.utils.project import get_project_settings
+
+settings = get_project_settings()
 from demo1.settings import *
 from queue import Queue
 

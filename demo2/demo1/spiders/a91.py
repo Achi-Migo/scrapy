@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 import scrapy
-from scrapy.conf import settings
+from scrapy.utils.project import get_project_settings
+
+settings = get_project_settings()
 import random
 from pyquery import PyQuery
 from . import utils
@@ -28,7 +30,7 @@ class A91Spider(scrapy.Spider):
     cookies = settings.get("COOKIES")
 
     #
-    def start_requests(self):
+    async def start(self):
         for url in self.start_urls:
             yield scrapy.Request(url=url, callback=self.parse,
                                  meta={'proxy': random.choice(self.proxies_)}, cookies=self.cookies)
