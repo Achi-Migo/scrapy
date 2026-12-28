@@ -13,7 +13,9 @@ from itemadapter import is_item, ItemAdapter
 from scrapy.downloadermiddlewares.httpproxy import HttpProxyMiddleware
 from scrapy.exceptions import NotConfigured
 import json
-from scrapy.conf import settings
+from scrapy.utils.project import get_project_settings
+
+settings = get_project_settings()
 
 
 class Demo1SpiderMiddleware:

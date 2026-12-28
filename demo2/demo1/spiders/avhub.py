@@ -6,7 +6,9 @@ import random
 from . import utils
 import time
 import re
-from scrapy.conf import settings
+from scrapy.utils.project import get_project_settings
+
+settings = get_project_settings()
 
 prefix = "http://www.avbs5.xyz"
 min_time = '03:00'
@@ -19,7 +21,7 @@ class AvhubSpider(scrapy.Spider):
     proxies_ = settings.get('PROXIES')
     cookies = settings.get("COOKIES")
 
-    def start_requests(self):
+    async def start(self):
         for url in self.start_urls:
             yield scrapy.Request(url=url
                                  , callback=self.parse
